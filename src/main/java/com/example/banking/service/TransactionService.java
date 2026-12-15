@@ -1,12 +1,14 @@
 package com.example.banking.service;
 
-import com.example.banking.dto.RequestTransactionDTO;
-import com.example.banking.dto.ResponseTransactionDTO;
+import com.example.banking.dto.MakeTransferDto;
+import com.example.banking.dto.MakeTransferResponseDto;
 import com.example.banking.enums.TransactionType;
 import com.example.banking.model.Account;
 import com.example.banking.model.Transaction;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -21,9 +23,17 @@ public class TransactionService {
 
     private final Map<UUID, Transaction> transactions = new HashMap<>();
 
-    public ResponseTransactionDTO transferMoney(RequestTransactionDTO request) {
+    public MakeTransferResponseDto transferMoney(MakeTransferDto request) {
         Account accountFrom = accountService.getAccountById(request.fromAccountId());
         Account accountTo = accountService.getAccountByIban(request.toAccountIban());
+
+        if (accountFrom.getBalance().compareTo(request.amount()) < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Not enough money");
+        }
+
+        if(accountFrom.equals(accountTo)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "You can't send money to yourself");
+        }
 
         accountFrom.setBalance(accountFrom.getBalance().subtract(request.amount()));
         accountTo.setBalance(accountTo.getBalance().add(request.amount()));
@@ -37,18 +47,19 @@ public class TransactionService {
                 request.note());
 
         transactions.put(transaction.getId(), transaction);
+
         return toResponseTransactionDTO(transaction);
     }
 
-    public List<ResponseTransactionDTO> findByAccountId(UUID id) {
+    public List<MakeTransferResponseDto> findByAccountId(UUID id) {
         return transactions.values().stream()
                 .filter(t -> t.getAccount().getId().equals(id))
                 .map(this::toResponseTransactionDTO)
                 .toList();
     }
 
-    private ResponseTransactionDTO toResponseTransactionDTO(Transaction transaction) {
-        return new ResponseTransactionDTO(
+    private MakeTransferResponseDto toResponseTransactionDTO(Transaction transaction) {
+        return new MakeTransferResponseDto(
                 transaction.getId(),
                 transaction.getAccount().getId(),
                 transaction.getType(),

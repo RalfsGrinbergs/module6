@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Positive;
 import java.math.BigDecimal;
 import java.util.UUID;
 
-public record RequestTransactionDTO(
+public record MakeTransferDto(
         @NotNull UUID fromAccountId,
         @NotBlank String toAccountIban,
         @Positive @NotNull BigDecimal amount,

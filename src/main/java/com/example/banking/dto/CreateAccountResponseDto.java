@@ -3,7 +3,7 @@ package com.example.banking.dto;
 import java.math.BigDecimal;
 import java.util.UUID;
 
-public record ResponseAccountDTO(
+public record CreateAccountResponseDto(
         UUID id,
         String iban,
         String ownerName,

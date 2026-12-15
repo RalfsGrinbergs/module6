@@ -1,8 +1,8 @@
 package com.example.banking.controller;
 
-import com.example.banking.dto.RequestAccountDTO;
-import com.example.banking.dto.ResponseAccountDTO;
-import com.example.banking.dto.ResponseTransactionDTO;
+import com.example.banking.dto.CreateAccountDto;
+import com.example.banking.dto.CreateAccountResponseDto;
+import com.example.banking.dto.MakeTransferResponseDto;
 import com.example.banking.service.AccountService;
 import com.example.banking.service.TransactionService;
 import jakarta.validation.Valid;
@@ -23,25 +23,25 @@ import java.util.UUID;
 @RequestMapping("/account")
 @AllArgsConstructor
 public class AccountController {
+
     private final AccountService accountService;
     private final TransactionService transactionService;
 
     @PostMapping
-    public ResponseEntity<ResponseAccountDTO> createAccount(@Valid @RequestBody RequestAccountDTO account) {
+    public ResponseEntity<CreateAccountResponseDto> createAccount(@Valid @RequestBody CreateAccountDto account) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(accountService.createAccount(account));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ResponseAccountDTO> findById(@PathVariable UUID id) {
+    public ResponseEntity<CreateAccountResponseDto> findById(@PathVariable UUID id) {
         return ResponseEntity.status(HttpStatus.OK)
                 .body(accountService.findById(id));
     }
 
     @GetMapping("/{id}/transactions")
-    public ResponseEntity<List<ResponseTransactionDTO>> listTransactions(@PathVariable UUID id) {
+    public ResponseEntity<List<MakeTransferResponseDto>> listTransactions(@PathVariable UUID id) {
         return ResponseEntity.status(HttpStatus.OK)
                 .body(transactionService.findByAccountId(id));
     }
-
 }
