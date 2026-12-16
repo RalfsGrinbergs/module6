@@ -2,7 +2,7 @@ package com.example.banking.controller;
 
 import com.example.banking.dto.CreateAccountDto;
 import com.example.banking.dto.CreateAccountResponseDto;
-import com.example.banking.dto.MakeTransferResponseDto;
+import com.example.banking.dto.TransferResponseDto;
 import com.example.banking.service.AccountService;
 import com.example.banking.service.TransactionService;
 import jakarta.validation.Valid;
@@ -40,7 +40,7 @@ public class AccountController {
     }
 
     @GetMapping("/{id}/transactions")
-    public ResponseEntity<List<MakeTransferResponseDto>> listTransactions(@PathVariable UUID id) {
+    public ResponseEntity<List<TransferResponseDto>> listTransactions(@PathVariable UUID id) {
         return ResponseEntity.status(HttpStatus.OK)
                 .body(transactionService.findByAccountId(id));
     }

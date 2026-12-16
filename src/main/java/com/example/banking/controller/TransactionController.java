@@ -1,7 +1,7 @@
 package com.example.banking.controller;
 
-import com.example.banking.dto.MakeTransferDto;
-import com.example.banking.dto.MakeTransferResponseDto;
+import com.example.banking.dto.TransferDto;
+import com.example.banking.dto.TransferResponseDto;
 import com.example.banking.service.TransactionService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -18,7 +18,7 @@ public class TransactionController {
     private final TransactionService transactionService;
 
     @PostMapping("/transfer")
-    public ResponseEntity<MakeTransferResponseDto> transfer(@Valid @RequestBody MakeTransferDto request) {
+    public ResponseEntity<TransferResponseDto> transfer(@Valid @RequestBody TransferDto request) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(transactionService.transferMoney(request));
     }

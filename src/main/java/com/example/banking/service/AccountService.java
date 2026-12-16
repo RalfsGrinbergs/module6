@@ -33,6 +33,9 @@ public class AccountService {
 
     public CreateAccountResponseDto findById(UUID id) {
         Account account = accounts.get(id);
+        if (account == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found");
+        }
         return toResponseAccountDTO(account);
     }
 
@@ -53,7 +56,11 @@ public class AccountService {
     }
 
     public Account getAccountById(UUID id) {
-        return accounts.get(id);
+        Account account = accounts.get(id);
+        if (account == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found");
+        }
+        return account;
     }
 
     public Account getAccountByIban(String iban) {

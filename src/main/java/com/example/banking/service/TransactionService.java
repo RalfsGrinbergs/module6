@@ -1,7 +1,7 @@
 package com.example.banking.service;
 
-import com.example.banking.dto.MakeTransferDto;
-import com.example.banking.dto.MakeTransferResponseDto;
+import com.example.banking.dto.TransferDto;
+import com.example.banking.dto.TransferResponseDto;
 import com.example.banking.enums.TransactionType;
 import com.example.banking.model.Account;
 import com.example.banking.model.Transaction;
@@ -23,7 +23,7 @@ public class TransactionService {
 
     private final Map<UUID, Transaction> transactions = new HashMap<>();
 
-    public MakeTransferResponseDto transferMoney(MakeTransferDto request) {
+    public TransferResponseDto transferMoney(TransferDto request) {
         Account accountFrom = accountService.getAccountById(request.fromAccountId());
         Account accountTo = accountService.getAccountByIban(request.toAccountIban());
 
@@ -51,15 +51,15 @@ public class TransactionService {
         return toResponseTransactionDTO(transaction);
     }
 
-    public List<MakeTransferResponseDto> findByAccountId(UUID id) {
+    public List<TransferResponseDto> findByAccountId(UUID id) {
         return transactions.values().stream()
                 .filter(t -> t.getAccount().getId().equals(id))
                 .map(this::toResponseTransactionDTO)
                 .toList();
     }
 
-    private MakeTransferResponseDto toResponseTransactionDTO(Transaction transaction) {
-        return new MakeTransferResponseDto(
+    private TransferResponseDto toResponseTransactionDTO(Transaction transaction) {
+        return new TransferResponseDto(
                 transaction.getId(),
                 transaction.getAccount().getId(),
                 transaction.getType(),

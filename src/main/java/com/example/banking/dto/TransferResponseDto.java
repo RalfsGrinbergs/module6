@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-public record MakeTransferResponseDto(
+public record TransferResponseDto(
         UUID id,
         UUID accountId,
         TransactionType type,
